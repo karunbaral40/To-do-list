@@ -1,0 +1,151 @@
+/* ============================================
+   style.css - Styling for our To-Do List app
+   ============================================ */
+
+/* Reset some default spacing so the page looks the same in every browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style the whole page body */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f2f5; /* light gray background */
+
+    /* These properties help us center the container both
+       horizontally and vertically on the page */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px; /* some space around the edges on small screens */
+}
+
+/* The main white card that holds everything */
+.container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px; /* card will not get wider than this */
+    padding: 30px;
+    border-radius: 10px;
+
+    /* Light shadow around the card */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading text */
+h1 {
+    text-align: center;
+    color: #333333;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* The add-task form */
+#taskForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Text input box */
+#taskInput {
+    flex: 1; /* input takes up all remaining space next to the button */
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* Highlight the input when the user clicks into it */
+#taskInput:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* Add Task button */
+#taskForm button {
+    padding: 10px 15px;
+    background-color: #4CAF50; /* green */
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#taskForm button:hover {
+    background-color: #43a047; /* slightly darker green on hover */
+}
+
+/* Error message shown when the task input is empty */
+.error-message {
+    color: #d32f2f; /* red */
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-height: 16px; /* keeps layout from jumping when message appears */
+}
+
+/* The list of tasks */
+.task-list {
+    list-style: none; /* remove default bullet points */
+    margin-top: 10px;
+}
+
+/* Each task row */
+.task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #f9f9f9;
+    padding: 10px 12px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    word-break: break-word; /* so long tasks wrap instead of overflowing */
+}
+
+/* The task text itself */
+.task-text {
+    flex: 1;
+    margin-right: 10px;
+}
+
+/* Delete button/link */
+.delete-btn {
+    background-color: #e53935; /* red */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #c62828; /* darker red on hover */
+}
+
+/* Message shown when there are no tasks */
+.no-tasks {
+    text-align: center;
+    color: #888888;
+    padding: 15px 0;
+    background-color: transparent;
+}
+
+/* ============================================
+   Responsive design for small screens (mobile)
+   ============================================ */
+@media (max-width: 480px) {
+    #taskForm {
+        flex-direction: column; /* stack input and button on top of each other */
+    }
+
+    #taskForm button {
+        width: 100%;
+    }
+}
